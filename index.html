@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muxsitos - Alfajores Artesanales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --terracotta: #b85c38;
+      --terracotta-dark: #8b3a1f;
+      --warm-cream: #f5efe6;
+      --deep-brown: #3e2723;
+      --sand: #d4a574;
+      --gold: #c9a96e;
+      --sage: #8a9a7b;
+      --text-dark: #2c1810;
+      --text-light: #f5efe6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      background: var(--warm-cream);
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(62, 39, 35, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--warm-cream);
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      width: 25px;
+      height: 2px;
+      background: var(--warm-cream);
+      transition: 0.3s;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--deep-brown) 0%, var(--terracotta-dark) 100%);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('images/alfajor-hero.jpg') center/cover no-repeat;
+      opacity: 0.15;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      color: var(--warm-cream);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-meaning {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(245, 239, 230, 0.85);
+      max-width: 550px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--warm-cream);
+      border: 2px solid var(--terracotta);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--terracotta);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      border: 2px solid #25d366;
+      margin-left: 1rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da851;
+      border-color: #1da851;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 24px;
+      height: 24px;
+      border-right: 2px solid var(--sand);
+      border-bottom: 2px solid var(--sand);
+      transform: rotate(45deg);
+      opacity: 0.5;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--deep-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem auto;
+    }
+
+    .section-header p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #6b5548;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* --- About --- */
+    .about {
+      background: var(--warm-cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--deep-brown);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-weight: 300;
+      line-height: 2;
+      color: #5a4538;
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .about-text .highlight {
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    /* --- Gallery --- */
+    .gallery {
+      background: white;
+      padding: 6rem 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(62, 39, 35, 0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Process --- */
+    .process {
+      background: var(--deep-brown);
+      color: var(--text-light);
+    }
+
+    .process .section-header h2 {
+      color: var(--warm-cream);
+    }
+
+    .process .section-header p {
+      color: rgba(245, 239, 230, 0.7);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      border-radius: 8px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .step-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .step p {
+      font-weight: 300;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245, 239, 230, 0.7);
+    }
+
+    /* --- Location --- */
+    .location {
+      background: var(--warm-cream);
+    }
+
+    .location-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .location-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 30px rgba(62, 39, 35, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .location-icon {
+      font-size: 3.5rem;
+      flex-shrink: 0;
+    }
+
+    .location-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep-brown);
+      margin-bottom: 0.8rem;
+    }
+
+    .location-info p {
+      font-weight: 300;
+      line-height: 1.8;
+      color: #6b5548;
+      margin-bottom: 0.5rem;
+    }
+
+    .location-info .city {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    /* --- Contact / CTA --- */
+    .contact {
+      background: linear-gradient(135deg, var(--terracotta-dark) 0%, var(--terracotta) 100%);
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--warm-cream);
+      margin-bottom: 1rem;
+    }
+
+    .contact p {
+      font-weight: 300;
+      color: rgba(245, 239, 230, 0.85);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .contact .btn-whatsapp {
+      padding: 1.2rem 3rem;
+      font-size: 1rem;
+      border-radius: 50px;
+    }
+
+    .contact .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: var(--deep-brown);
+      text-align: center;
+      padding: 2rem;
+      color: rgba(245, 239, 230, 0.5);
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(62, 39, 35, 0.98);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-image {
+        max-width: 350px;
+        margin: 0 auto;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .location-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .btn {
+        display: block;
+        text-align: center;
+        margin: 0.5rem auto;
+      }
+
+      .btn-whatsapp {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home" class="nav-logo">MUXSITOS</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#home" onclick="document.querySelector('.nav-links').classList.remove('active')">Inicio</a></li>
+      <li><a href="#about" onclick="document.querySelector('.nav-links').classList.remove('active')">Nuestra Historia</a></li>
+      <li><a href="#gallery" onclick="document.querySelector('.nav-links').classList.remove('active')">Galer&iacute;a</a></li>
+      <li><a href="#process" onclick="document.querySelector('.nav-links').classList.remove('active')">El Proceso</a></li>
+      <li><a href="#location" onclick="document.querySelector('.nav-links').classList.remove('active')">Encu&eacute;ntranos</a></li>
+      <li><a href="#contact" onclick="document.querySelector('.nav-links').classList.remove('active')">Pedidos</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-subtitle">Alfajores Artesanales</p>
+      <h1>Muxsitos</h1>
+      <p class="hero-meaning">Del Aymara &ldquo;Muxsa&rdquo; &mdash; Dulce</p>
+      <p class="hero-description">
+        Hechos a mano con amor y tradici&oacute;n en el coraz&oacute;n de La Paz. Cada alfafor es un peque&ntilde;o tesoro que celebra la herencia cultural aymara.
+      </p>
+      <a href="#contact" class="btn btn-primary">Hacer Pedido</a>
+      <a href="https://wa.me/59100000000" class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-header">
+      <h2>Nuestra Historia</h2>
+      <div class="section-divider"></div>
+      <p>Un sue&ntilde;o nacido del amor por la comunidad y la tradici&oacute;n</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="images/alfajor-about.jpg" alt="Alfajores artesanales Muxsitos" loading="lazy">
+      </div>
+      <div class="about-text">
+        <h3>De Chile a La Paz, con el coraz&oacute;n</h3>
+        <p>
+          Somos una pareja chilena que lleg&oacute; a La Paz, Bolivia como voluntarios para educar en comunidades aymara. Con el tiempo, la calidez de su gente y la riqueza de su cultura nos inspiraron a crear algo que uniera ambos mundos.
+        </p>
+        <p>
+          <span class="highlight">Muxsitos</span> naci&oacute; del deseo de celebrar la herencia aymara a trav&eacute;s de un dulce hecho a mano, con ingredientes simples y mucho cari&ntilde;o. Cada alfafor lleva consigo el esp&iacute;ritu de la comunidad, el sabor de la tradici&oacute;n y el amor de quien lo prepara.
+        </p>
+        <p>
+          Nuestro nombre, del aymara <span class="highlight">&ldquo;Muxsa&rdquo;</span> que significa <em>dulce</em>, es un homenaje a la lengua y la cultura que nos ha adoptado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="section-header">
+      <h2>Nuestros Muxsitos</h2>
+      <div class="section-divider"></div>
+      <p>Cada alfafor, una obra de arte hecha a mano</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/alfajor-hero.jpg" alt="Alfajor de chocolate artesanal" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/alfajor-about.jpg" alt="Alfajores con dulce de leche" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/alfajor-process.jpg" alt="Alfajores artesanales" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/alfajor-gallery1.jpg" alt="Alfajores de chocolate" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/alfajor-gallery2.jpg" alt="Alfajores tradicionales" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/alfajor-hero.jpg" alt="Muxsitos alfajores artesanales" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process">
+    <div class="section-header">
+      <h2>Hechos con Amor</h2>
+      <div class="section-divider"></div>
+      <p>Cada paso refleja dedicaci&oacute;n, tradici&oacute;n y el cuidado de manos artesanales</p>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <span class="step-icon">&#127858;</span>
+        <h3>Recetas Tradicionales</h3>
+        <p>Recetas heredadas y perfeccionadas con ingredientes seleccionados y frescos.</p>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#9997;&#65039;</span>
+        <h3>Elaboraci&oacute;n Artesanal</h3>
+        <p>Cada alfafor es moldeado y preparado a mano, como se ha hecho por generaciones.</p>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#10084;&#65039;</span>
+        <h3>Hecho con Amor</h3>
+        <p>Con la dedicaci&oacute;n y cari&ntilde;o que solo lo artesanal puede ofrecer.</p>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#127873;</span>
+        <h3>Para Compartir</h3>
+        <p>Perfectos para endulzar momentos en familia y celebraciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="location">
+    <div class="section-header">
+      <h2>Encu&eacute;ntranos</h2>
+      <div class="section-divider"></div>
+      <p>Vis&iacute;tanos o p&iacute;de tus Muxsitos por WhatsApp</p>
+    </div>
+    <div class="location-content">
+      <div class="location-card">
+        <div class="location-icon">&#128205;</div>
+        <div class="location-info">
+          <h3>La Paz, Bolivia</h3>
+          <p class="city">En el coraz&oacute;n de la ciudad alt&iacute;sima</p>
+          <p>&Eacute;ntrenos por WhatsApp para conocer nuestra ubicaci&oacute;n actual y horarios de entrega.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section class="contact" id="contact">
+    <h2>&iquest;Pides los tuyos?</h2>
+    <p>Escr&iacute;benos por WhatsApp y con gusto tomaremos tu pedido. &iexcl;Cada alfafor hecho especialmente para ti!</p>
+    <a href="https://wa.me/59100000000" class="btn btn-whatsapp" target="_blank">
+      &#128172; Escribir por WhatsApp
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-logo">MUXSITOS</p>
+    <p>&copy; 2026 Muxsitos &mdash; Alfajores Artesanales, La Paz Bolivia</p>
+  </footer>
+
+</body>
+</html>
